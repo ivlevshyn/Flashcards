@@ -1,0 +1,15 @@
+name: Flashcards iOS tests
+on:
+  push:
+    branches: [main]
+permissions: { contents: read }
+jobs:
+  inspect:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show host toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -project Flashcards.xcodeproj -list
+          xcodebuild -project Flashcards.xcodeproj -scheme Flashcards -showdestinations
