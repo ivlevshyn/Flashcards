@@ -6,6 +6,8 @@ permissions: { contents: read }
 jobs:
   inspect:
     runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
       - name: Show host toolchain
