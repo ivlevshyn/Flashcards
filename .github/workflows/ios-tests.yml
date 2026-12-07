@@ -13,3 +13,9 @@ jobs:
           xcodebuild -version
           xcodebuild -project Flashcards.xcodeproj -list
           xcodebuild -project Flashcards.xcodeproj -scheme Flashcards -showdestinations
+      - name: Run unit tests
+        run: |
+          xcodebuild test -project Flashcards.xcodeproj \
+            -scheme Flashcards \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' \
+            -only-testing:FlashcardsTests
